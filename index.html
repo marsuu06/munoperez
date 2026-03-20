@@ -1,1 +1,945 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUNO PEREZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Black+Han+Sans&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #080808;
+  --red: #8B0000;
+  --red-bright: #CC0000;
+  --grey-dark: #1a1a1a;
+  --grey-mid: #2d2d2d;
+  --grey-light: #888;
+  --white: #e8e8e8;
+  --white-dim: #aaa;
+}
 
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Crimson Pro', serif;
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+/* ─── NOISE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--red); }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 6rem 8vw;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(80,0,0,0.25) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 80% at 10% 80%, rgba(139,0,0,0.15) 0%, transparent 60%),
+    linear-gradient(180deg, #080808 0%, #0f0808 50%, #080808 100%);
+  z-index: 0;
+}
+
+/* Concrete texture lines */
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(90deg, transparent, transparent 120px, rgba(255,255,255,0.012) 120px, rgba(255,255,255,0.012) 121px),
+    repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(255,255,255,0.008) 80px, rgba(255,255,255,0.008) 81px);
+}
+
+.hero-number {
+  position: absolute;
+  right: 6vw;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(15rem, 25vw, 28rem);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(139,0,0,0.2);
+  line-height: 1;
+  user-select: none;
+  z-index: 1;
+  animation: numberpulse 8s ease-in-out infinite;
+}
+@keyframes numberpulse {
+  0%,100% { opacity: 0.6; }
+  50% { opacity: 0.9; }
+}
+
+.hero-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  color: var(--red-bright);
+  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 1.5rem;
+  animation: fadein 1s ease both;
+}
+
+.hero-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5rem, 14vw, 16rem);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 2;
+  animation: fadein 1s 0.2s ease both;
+}
+
+.hero-name span {
+  display: block;
+  color: var(--white);
+}
+.hero-name span:nth-child(2) {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--red);
+}
+
+.hero-sub {
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: var(--grey-light);
+  max-width: 480px;
+  line-height: 1.6;
+  margin-top: 2rem;
+  position: relative;
+  z-index: 2;
+  animation: fadein 1s 0.5s ease both;
+}
+
+.hero-sub strong {
+  color: var(--white-dim);
+  font-weight: 400;
+  font-style: normal;
+}
+
+.hero-cta {
+  margin-top: 3rem;
+  position: relative;
+  z-index: 2;
+  animation: fadein 1s 0.8s ease both;
+}
+
+.hero-cta a {
+  display: inline-block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+  border: 1px solid var(--red);
+  padding: 1rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.3s;
+}
+.hero-cta a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform: translateX(-101%);
+  transition: transform 0.3s ease;
+}
+.hero-cta a:hover { color: var(--white); }
+.hero-cta a:hover::before { transform: translateX(0); }
+.hero-cta a span { position: relative; z-index: 1; }
+
+.scroll-line {
+  position: absolute;
+  bottom: 2rem;
+  left: 8vw;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  z-index: 2;
+  animation: fadein 2s 1.2s ease both;
+}
+.scroll-line::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--red);
+  animation: scrollline 2s ease-in-out infinite;
+}
+@keyframes scrollline {
+  0%,100% { width: 40px; }
+  50% { width: 80px; }
+}
+.scroll-line span {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--grey-light);
+  text-transform: uppercase;
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── SECTION BASE ─── */
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--red-bright);
+  margin-bottom: 3rem;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.6s ease;
+}
+.section-label.visible { opacity: 1; transform: translateX(0); }
+
+/* ─── ACTS / STORY ─── */
+#story {
+  padding: 8rem 8vw;
+  background: var(--grey-dark);
+}
+
+#story::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--red), transparent);
+}
+
+.act {
+  max-width: 720px;
+  margin-bottom: 8rem;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.act.visible { opacity: 1; transform: translateY(0); }
+
+.act-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 8rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(139,0,0,0.3);
+  position: absolute;
+  right: 8vw;
+  user-select: none;
+}
+
+.act-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  letter-spacing: 0.05em;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.act-subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.act-text {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--grey-light);
+}
+
+.act-text em {
+  color: var(--white-dim);
+  font-style: italic;
+}
+
+/* Act 2 glitch effects */
+.act-2 .act-title { animation: none; }
+.act-2.visible .act-title {
+  animation: glitch1 8s 1s ease-in-out infinite;
+}
+@keyframes glitch1 {
+  0%,90%,100% { transform: translate(0); filter: none; }
+  91% { transform: translate(-3px, 1px); filter: hue-rotate(90deg); }
+  92% { transform: translate(3px, -1px); filter: hue-rotate(-90deg); }
+  93% { transform: translate(0); filter: none; }
+  94% { transform: translate(-2px, 2px); }
+  95% { transform: translate(2px, -2px); }
+  96% { transform: translate(0); }
+}
+
+.act-3 .act-text {
+  letter-spacing: 0.02em;
+  color: var(--white-dim);
+}
+
+/* ─── INSTABILITY SECTION ─── */
+#instability {
+  padding: 8rem 8vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--black);
+  transition: background 0.5s ease;
+}
+
+#instability.chaos {
+  background: #0d0000;
+  animation: chaosbg 0.3s ease-in-out;
+}
+
+@keyframes chaosbg {
+  0%,100% { background: #0d0000; }
+  50% { background: #150000; }
+}
+
+.instability-main {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 8vw, 8rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  max-width: 900px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+.instability-main.visible { opacity: 1; transform: translateY(0); }
+
+.instability-main span.word-calm { color: var(--grey-light); }
+.instability-main span.word-chaos { color: var(--red-bright); }
+
+#instability.chaos .word-calm {
+  color: var(--red);
+  animation: shake 0.15s infinite;
+}
+#instability.chaos .instability-main {
+  animation: glitchblock 0.2s ease-in-out infinite;
+}
+
+@keyframes glitchblock {
+  0%,100% { transform: translate(0) skew(0); }
+  20% { transform: translate(-4px, 2px) skew(-1deg); }
+  40% { transform: translate(4px, -2px) skew(1deg); }
+  60% { transform: translate(-2px, 4px) skew(-0.5deg); }
+  80% { transform: translate(2px, -4px) skew(0.5deg); }
+}
+
+@keyframes shake {
+  0%,100% { transform: translate(0); }
+  25% { transform: translate(-3px, 2px); }
+  75% { transform: translate(3px, -2px); }
+}
+
+.instability-sub {
+  margin-top: 2rem;
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  color: var(--grey-light);
+  max-width: 500px;
+  opacity: 0;
+  transition: all 0.8s 0.3s ease;
+}
+.instability-sub.visible { opacity: 1; }
+
+#instability.chaos .instability-sub {
+  color: rgba(200,50,50,0.8);
+  animation: shake 0.3s infinite;
+}
+
+.toggle-zone {
+  margin-top: 4rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  opacity: 0;
+  transition: opacity 0.8s 0.5s ease;
+}
+.toggle-zone.visible { opacity: 1; }
+
+.toggle-btn {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: none;
+  border: 1px solid var(--grey-mid);
+  color: var(--grey-light);
+  padding: 0.8rem 2rem;
+  cursor: crosshair;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.toggle-btn:hover {
+  border-color: var(--red);
+  color: var(--white);
+}
+.toggle-btn.active {
+  border-color: var(--red-bright);
+  color: var(--red-bright);
+  background: rgba(139,0,0,0.1);
+}
+
+.state-indicator {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--grey-light);
+  text-transform: uppercase;
+}
+#instability.chaos .state-indicator {
+  color: var(--red-bright);
+  animation: blink 0.5s step-end infinite;
+}
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ─── PROFILE ─── */
+#profile {
+  padding: 8rem 8vw;
+  background: var(--grey-dark);
+}
+
+#profile::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--red), transparent);
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  max-width: 900px;
+}
+
+@media (max-width: 768px) {
+  .profile-grid { grid-template-columns: 1fr; }
+}
+
+.profile-col-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+.profile-col-title.visible { opacity: 1; transform: translateY(0); }
+
+.profile-col-title.good { color: var(--white-dim); }
+.profile-col-title.bad { color: var(--red-bright); }
+
+.trait {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateX(-15px);
+  transition: all 0.5s ease;
+}
+.trait.visible { opacity: 1; transform: translateX(0); }
+
+.trait-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  margin-top: 0.55rem;
+  flex-shrink: 0;
+}
+.good .trait-dot { background: var(--grey-light); }
+.bad .trait-dot { background: var(--red-bright); }
+
+.trait-name {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 0.2rem;
+}
+.trait-desc {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--grey-light);
+  line-height: 1.5;
+}
+
+/* ─── SIGNATURE ─── */
+#signature {
+  padding: 10rem 8vw;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+
+#signature::before {
+  content: 'MUNO';
+  position: absolute;
+  left: -2vw;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 40vw;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(139,0,0,0.06);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+.sig-main {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 7vw, 7rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+.sig-main.visible { opacity: 1; transform: translateY(0); }
+
+.sig-main .not { color: var(--grey-light); }
+.sig-main .just { color: var(--red); }
+.sig-main .violent { color: var(--white); }
+.sig-main .he-is { color: var(--grey-light); }
+.sig-main .unpredictable {
+  color: var(--white);
+  -webkit-text-stroke: 1px var(--red-bright);
+  text-shadow: 0 0 40px rgba(139,0,0,0.5);
+}
+
+.sig-line {
+  width: 0;
+  height: 1px;
+  background: var(--red);
+  margin: 3rem 0;
+  transition: width 1.5s 0.5s ease;
+}
+.sig-line.visible { width: 200px; }
+
+.sig-origin {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--red-bright);
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 1s 0.8s ease;
+}
+.sig-origin.visible { opacity: 1; }
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 3rem 8vw;
+  border-top: 1px solid var(--grey-mid);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  color: var(--grey-mid);
+}
+
+.footer-info {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--grey-mid);
+  text-transform: uppercase;
+}
+
+/* ─── GLITCH CURSOR TRAIL ─── */
+.cursor-dot {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: var(--red-bright);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s;
+  mix-blend-mode: screen;
+}
+
+/* ─── SCANLINE ─── */
+.scanline {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: rgba(139,0,0,0.15);
+  animation: scanmove 8s linear infinite;
+  pointer-events: none;
+  z-index: 9997;
+}
+@keyframes scanmove {
+  from { top: -2px; }
+  to { top: 100vh; }
+}
+
+/* ─── RED FLASH ─── */
+.flash {
+  position: fixed;
+  inset: 0;
+  background: rgba(139,0,0,0.07);
+  pointer-events: none;
+  z-index: 9996;
+  opacity: 0;
+  animation: flashpulse 12s ease-in-out infinite;
+}
+@keyframes flashpulse {
+  0%,100% { opacity: 0; }
+  48%,52% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  #hero { padding: 5rem 6vw; }
+  #story, #instability, #profile, #signature { padding: 6rem 6vw; }
+  .act { margin-bottom: 5rem; }
+  .hero-number { display: none; }
+  footer { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="scanline"></div>
+<div class="flash"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-number">22</div>
+
+  <div class="hero-tag">San Salvador · El Salvador</div>
+
+  <h1 class="hero-name">
+    <span>MUNO</span>
+    <span>PEREZ</span>
+  </h1>
+
+  <p class="hero-sub">
+    <strong>Instable par nature.</strong><br>
+    Il ne cherche pas la violence.<br>Mais elle le trouve toujours.
+  </p>
+
+  <div class="hero-cta">
+    <a href="#story"><span>Découvrir son histoire</span></a>
+  </div>
+
+  <div class="scroll-line">
+    <span>Défiler</span>
+  </div>
+</section>
+
+<!-- ─── STORY ─── -->
+<section id="story">
+  <div class="section-label">— Histoire</div>
+
+  <div class="act act-1">
+    <div class="act-number">I</div>
+    <div class="act-subtitle">Acte 1</div>
+    <h2 class="act-title">La Montée</h2>
+    <p class="act-text">
+      San Salvador, quartiers du bas. Muno grandit dans les rues où les règles s'écrivent au couteau, pas à l'encre. <em>Intelligent dès l'enfance</em>, il apprend vite que la survie n'appartient pas aux faibles — elle appartient à ceux qui observent, qui attendent, qui frappent au bon moment.<br><br>
+      Il rejoint le groupe par nécessité, pas par idéal. Mais il y reste par quelque chose d'autre. Un sentiment de <em>puissance enfin contrôlée</em>. Pour la première fois, le chaos extérieur correspond au chaos intérieur. Il se sent à sa place.
+    </p>
+  </div>
+
+  <div class="act act-2">
+    <div class="act-number" style="right: 8vw;">II</div>
+    <div class="act-subtitle">Acte 2</div>
+    <h2 class="act-title">La Fracture</h2>
+    <p class="act-text">
+      Ce n'est pas un événement précis. C'est une accumulation. Des nuits trop longues. Des décisions qu'on ne revient pas sur. Des visages qu'on ne peut plus regarder.<br><br>
+      Muno commence à voir ce qu'il est en train de devenir — <em>pas un homme qui subit la violence, mais un homme qui la produit</em>. La distinction lui échappe de plus en plus. Il tente de se contrôler. Mais quelque chose en lui résiste. Quelque chose aime ça.<br><br>
+      C'est là que la fracture apparaît. Entre ce qu'il voudrait être et ce qu'il fait quand personne ne regarde.
+    </p>
+  </div>
+
+  <div class="act act-3">
+    <div class="act-number" style="right: 8vw; opacity: 0.5;">III</div>
+    <div class="act-subtitle">Acte 3</div>
+    <h2 class="act-title">Le Point de Rupture</h2>
+    <p class="act-text">
+      Il part. Il quitte le groupe. Pas héroïquement — <em>en fuyant</em>.<br>
+      Parce qu'il a compris une chose que peu d'hommes ont le courage d'admettre :<br>
+      il est dangereux. Pas pour ses ennemis. Pour ses proches.<br><br>
+      Aujourd'hui, Muno vit seul. Il contrôle tout ce qu'il peut contrôler. Il évite ce qu'il ne peut pas. <em>Mais le seuil est de plus en plus bas.</em><br>
+      Et il le sait.
+    </p>
+  </div>
+</section>
+
+<!-- ─── INSTABILITY ─── -->
+<section id="instability">
+  <div class="section-label">— Instabilité</div>
+
+  <h2 class="instability-main">
+    <span class="word-calm">PARFOIS</span>
+    <span> CALME.<br></span>
+    <span class="word-chaos">PARFOIS</span>
+    <span> INCONTRÔLABLE.</span>
+  </h2>
+
+  <p class="instability-sub">
+    Muno ne choisit pas. Ça arrive. Et quand ça arrive — personne n'est à l'abri.
+  </p>
+
+  <div class="toggle-zone">
+    <button class="toggle-btn" id="btnCalme" onclick="setMode('calm')">Mode Calme</button>
+    <button class="toggle-btn" id="btnChaos" onclick="setMode('chaos')">Mode Chaos</button>
+    <div class="state-indicator" id="stateIndicator">// EN ATTENTE</div>
+  </div>
+</section>
+
+<!-- ─── PROFILE ─── -->
+<section id="profile">
+  <div class="section-label">— Profil</div>
+
+  <div class="profile-grid">
+    <div class="col good" id="colGood">
+      <h3 class="profile-col-title good">Forces</h3>
+
+      <div class="trait">
+        <div class="trait-dot"></div>
+        <div>
+          <div class="trait-name">Intelligent &amp; observateur</div>
+          <div class="trait-desc">Analyse une pièce entière avant d'y entrer. Lit les gens comme des textes.</div>
+        </div>
+      </div>
+      <div class="trait">
+        <div class="trait-dot"></div>
+        <div>
+          <div class="trait-name">Charismatique silencieux</div>
+          <div class="trait-desc">Il n'a pas besoin de parler fort. Il n'a pas besoin de parler du tout.</div>
+        </div>
+      </div>
+      <div class="trait">
+        <div class="trait-dot"></div>
+        <div>
+          <div class="trait-name">Loyal</div>
+          <div class="trait-desc">Envers les quelques personnes qu'il a choisi de protéger. Jusqu'à l'excès.</div>
+        </div>
+      </div>
+      <div class="trait">
+        <div class="trait-dot"></div>
+        <div>
+          <div class="trait-name">Instinct de survie</div>
+          <div class="trait-desc">Vingt-deux ans de rue. Son corps sait quoi faire avant que son esprit décide.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col bad" id="colBad">
+      <h3 class="profile-col-title bad">Failles</h3>
+
+      <div class="trait">
+        <div class="trait-dot"></div>
+        <div>
+          <div class="trait-name">Instable émotionnellement</div>
+          <div class="trait-desc">Les déclencheurs sont invisibles. Le résultat, lui, est concret.</div>
+        </div>
+      </div>
+      <div class="trait">
+        <div class="trait-dot"></div>
+        <div>
+          <div class="trait-name">Violent sans prévenir</div>
+          <div class="trait-desc">Pas de signe avant-coureur. Pas d'escalade. Juste un interrupteur.</div>
+        </div>
+      </div>
+      <div class="trait">
+        <div class="trait-dot"></div>
+        <div>
+          <div class="trait-name">Méfiant</div>
+          <div class="trait-desc">La confiance, il l'a payée trop cher pour la distribuer facilement.</div>
+        </div>
+      </div>
+      <div class="trait">
+        <div class="trait-dot"></div>
+        <div>
+          <div class="trait-name">Dangereux pour ses proches</div>
+          <div class="trait-desc">Ceux qu'il aime le plus sont ceux qui risquent le plus. Il le sait.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SIGNATURE ─── -->
+<section id="signature">
+  <div class="section-label">— Vérité</div>
+
+  <div class="sig-main">
+    <span class="not">MUNO N'EST PAS</span><br>
+    <span class="just">JUSTE </span><span class="violent">VIOLENT.</span><br>
+    <span class="he-is">IL EST </span><span class="unpredictable">IMPRÉVISIBLE.</span>
+  </div>
+
+  <div class="sig-line"></div>
+
+  <div class="sig-origin">San Salvador · 22 ans · Ni saint. Ni monstre. Les deux.</div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-name">MUNO PEREZ</div>
+  <div class="footer-info">Personnage fictif · Expérience immersive</div>
+</footer>
+
+<script>
+// ─── CURSOR ───
+const dot = document.getElementById('cursorDot');
+let mx = 0, my = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.left = mx + 'px';
+  dot.style.top = my + 'px';
+});
+
+// ─── INTERSECTION OBSERVER ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Stagger children
+      const traits = entry.target.querySelectorAll('.trait');
+      traits.forEach((t, i) => {
+        setTimeout(() => t.classList.add('visible'), i * 100);
+      });
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.section-label, .act, .instability-main, .instability-sub, .toggle-zone, .profile-col-title, .sig-main, .sig-line, .sig-origin').forEach(el => {
+  observer.observe(el);
+});
+
+// Also observe individual traits from profile
+document.querySelectorAll('.trait').forEach(el => observer.observe(el));
+
+// ─── INSTABILITY MODE ───
+const section = document.getElementById('instability');
+const btnCalme = document.getElementById('btnCalme');
+const btnChaos = document.getElementById('btnChaos');
+const stateInd = document.getElementById('stateIndicator');
+
+function setMode(mode) {
+  if (mode === 'chaos') {
+    section.classList.add('chaos');
+    btnChaos.classList.add('active');
+    btnCalme.classList.remove('active');
+    stateInd.textContent = '// INSTABLE — DANGER';
+  } else {
+    section.classList.remove('chaos');
+    btnCalme.classList.add('active');
+    btnChaos.classList.remove('active');
+    stateInd.textContent = '// CONTRÔLÉ';
+  }
+}
+
+// Auto-chaos random trigger
+setInterval(() => {
+  if (!section.classList.contains('chaos')) {
+    const rand = Math.random();
+    if (rand > 0.85) {
+      setMode('chaos');
+      setTimeout(() => setMode('calm'), 800 + Math.random() * 1200);
+    }
+  }
+}, 6000);
+
+// ─── GLITCH ON HOVER HERO NAME ───
+const heroName = document.querySelector('.hero-name');
+if (heroName) {
+  heroName.addEventListener('mouseover', () => {
+    heroName.style.animation = 'glitch1 0.3s ease-in-out';
+    setTimeout(() => heroName.style.animation = '', 300);
+  });
+}
+
+// ─── RED FLASH on scroll fast ───
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const current = window.scrollY;
+  const delta = Math.abs(current - lastScroll);
+  if (delta > 300) {
+    document.querySelector('.flash').style.opacity = '0.15';
+    setTimeout(() => document.querySelector('.flash').style.opacity = '', 100);
+  }
+  lastScroll = current;
+});
+</script>
+</body>
+</html>
